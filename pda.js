@@ -269,8 +269,6 @@
           var img = document.createElement('img');
           img.src = list[i];
           img.alt = 'image';
-          img.loading = 'lazy';
-          img.decoding = 'async';
           holder.appendChild(img);
           card.appendChild(holder);
           frag.appendChild(card);
@@ -290,9 +288,9 @@
           showAuthScreen();
           return;
         }
-        buildGallery();
-        galleryPage.classList.remove('hidden');
         websitesPage.classList.add('hidden');
+        galleryPage.classList.remove('hidden');
+        buildGallery();
       }
 
       function closeGallery() {
