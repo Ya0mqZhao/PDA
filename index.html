@@ -78,10 +78,23 @@
     <div class="gallery-container">
       <div class="gallery-header">
         <h1>📷 our photo gallery</h1>
-        <button id="closeGalleryBtn" class="close-gallery">✕ close gallery</button>
+        <div class="gallery-actions">
+          <button id="viewToggleBtn" class="view-toggle">🖼 see whole album</button>
+          <button id="closeGalleryBtn" class="close-gallery">✕ close gallery</button>
+        </div>
       </div>
 
-      <div class="photo-grid" id="photoGrid"></div>
+      <div id="photoViewer" class="photo-viewer">
+        <button id="prevPhotoBtn" class="viewer-nav" aria-label="previous photo">‹</button>
+        <div class="viewer-frame">
+          <img id="viewerImg" class="viewer-img" alt="image">
+        </div>
+        <button id="nextPhotoBtn" class="viewer-nav" aria-label="next photo">›</button>
+      </div>
+      <div id="viewerCount" class="viewer-count"></div>
+      <div id="viewerHint" class="viewer-hint">swipe left or right to see more ♡</div>
+
+      <div class="photo-grid hidden" id="photoGrid"></div>
     </div>
   </div>
 
@@ -107,5 +120,6 @@
   </div>
 
   <script src="pda.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>
