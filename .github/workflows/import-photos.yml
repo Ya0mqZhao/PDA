@@ -1,0 +1,56 @@
+name: Import photos
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-photos.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the gallery photos
+        run: |
+          mkdir -p photos
+          curl -sSL --fail --retry 3 "https://i.ibb.co/Qj7SFwyZ/image.png" -o "photos/photo-01.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/W4jcX6Lg/image.png" -o "photos/photo-02.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/G3Qj5MyQ/image.png" -o "photos/photo-03.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/NdByk6Y0/image.png" -o "photos/photo-04.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/gbTvyvC5/image.png" -o "photos/photo-05.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/39t1M42j/image.png" -o "photos/photo-06.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/d4y6wvw0/image.png" -o "photos/photo-07.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/Jjt76q5s/image.png" -o "photos/photo-08.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/hFSTnBF0/image.png" -o "photos/photo-09.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/tTpjCz0y/image.png" -o "photos/photo-10.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/Vp2Njqx6/image.png" -o "photos/photo-11.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/Fb0fwgv9/image.png" -o "photos/photo-12.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/JRHGph0x/image.png" -o "photos/photo-13.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/GQyFmh7P/image.png" -o "photos/photo-14.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/LzznGtFw/image.png" -o "photos/photo-15.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/xSsJQgc8/image.png" -o "photos/photo-16.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/gZBxvBLz/image.png" -o "photos/photo-17.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/0RgF29zT/image.png" -o "photos/photo-18.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/YTK9hWC4/image.png" -o "photos/photo-19.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/xtYMq72Z/image.png" -o "photos/photo-20.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/SXhLFBqp/image.png" -o "photos/photo-21.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/HphqXhkJ/image.png" -o "photos/photo-22.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/PZXB6z29/image.png" -o "photos/photo-23.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/FqCP8BmZ/image.png" -o "photos/photo-24.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/spbHY6sL/image.png" -o "photos/photo-25.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/0ykg7xzt/image.png" -o "photos/photo-26.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/3y12b3bD/image.png" -o "photos/photo-27.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/hRzkPLh4/image.png" -o "photos/photo-28.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/qYNqNQVK/image.png" -o "photos/photo-29.png"
+          curl -sSL --fail --retry 3 "https://i.ibb.co/6cKkVJQx/image.png" -o "photos/photo-30.png"
+          ls -l photos | head -5
+      - name: Commit them
+        run: |
+          git config user.name "Manqi Zhao"
+          git config user.email "175968968+Ya0mqZhao@users.noreply.github.com"
+          git add photos
+          git commit -m "Add the gallery photos to the repo"
+          git push
