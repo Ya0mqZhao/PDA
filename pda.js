@@ -256,22 +256,31 @@
         return JSON.parse(new TextDecoder().decode(b64ToBytes(PHOTOS_B64)));
       }
 
+      function makePhotoCard(url, index) {
+        var card = document.createElement('div');
+        card.className = 'photo-card';
+        var holder = document.createElement('div');
+        holder.className = 'photo-placeholder';
+        var img = document.createElement('img');
+        img.alt = 'image';
+        img.addEventListener('error', function () {
+          if (img.dataset.retried) return;
+          img.dataset.retried = '1';
+          setTimeout(function () { img.src = url; }, 1500);
+        });
+        setTimeout(function () { img.src = url; }, index * 60);
+        holder.appendChild(img);
+        card.appendChild(holder);
+        return card;
+      }
+
       function buildGallery() {
         if (galleryBuilt) return;
         galleryBuilt = true;
         var list = photoList();
         var frag = document.createDocumentFragment();
         for (var i = 0; i < list.length; i++) {
-          var card = document.createElement('div');
-          card.className = 'photo-card';
-          var holder = document.createElement('div');
-          holder.className = 'photo-placeholder';
-          var img = document.createElement('img');
-          img.src = list[i];
-          img.alt = 'image';
-          holder.appendChild(img);
-          card.appendChild(holder);
-          frag.appendChild(card);
+          frag.appendChild(makePhotoCard(list[i], i));
         }
         var note = document.createElement('div');
         note.className = 'photo-card';
