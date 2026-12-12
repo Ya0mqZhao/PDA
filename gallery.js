@@ -16,12 +16,25 @@
       var closeGalleryBtn = document.getElementById('closeGalleryBtn');
       var loveGalleryBtn = document.getElementById('loveGalleryBtn');
 
+      var PHOTO_KEY = 'pda_photo';
+
       var photos = null;
       var photoIndex = 0;
       var viewMode = 'single';
       var galleryBuilt = false;
       var touchStartX = 0;
       var touchStartY = 0;
+
+      function savedIndex() {
+        var n = 0;
+        try { n = parseInt(localStorage.getItem(PHOTO_KEY) || '0', 10); } catch (e) { n = 0; }
+        if (isNaN(n) || n < 0) n = 0;
+        return n;
+      }
+
+      function saveIndex(index) {
+        try { localStorage.setItem(PHOTO_KEY, String(index)); } catch (e) {}
+      }
 
       function photoList() {
         if (!photos) {
@@ -33,12 +46,18 @@
         return photos;
       }
 
-      function showPhoto(index) {
+      function showPhoto(index, dir) {
         var list = photoList();
         if (!list.length) return;
         photoIndex = (index + list.length) % list.length;
         viewerImg.src = list[photoIndex];
         viewerCount.textContent = (photoIndex + 1) + ' / ' + list.length;
+        saveIndex(photoIndex);
+        if (dir) {
+          viewerImg.classList.remove('slide-next', 'slide-prev');
+          void viewerImg.offsetWidth;
+          viewerImg.classList.add(dir === 'next' ? 'slide-next' : 'slide-prev');
+        }
         var ahead = new Image();
         ahead.src = list[(photoIndex + 1) % list.length];
         var behind = new Image();
@@ -110,6 +129,7 @@
           return;
         }
         galleryPage.classList.remove('hidden');
+        photoIndex = savedIndex();
         setView('single');
       }
 
@@ -129,24 +149,24 @@
 
       loveGalleryBtn.addEventListener('click', openGallery);
       closeGalleryBtn.addEventListener('click', closeGallery);
-      prevPhotoBtn.addEventListener('click', function () { showPhoto(photoIndex - 1); });
-      nextPhotoBtn.addEventListener('click', function () { showPhoto(photoIndex + 1); });
+      prevPhotoBtn.addEventListener('click', function () { showPhoto(photoIndex - 1, 'prev'); });
+      nextPhotoBtn.addEventListener('click', function () { showPhoto(photoIndex + 1, 'next'); });
       viewToggleBtn.addEventListener('click', function () {
         setView(viewMode === 'grid' ? 'single' : 'grid');
       });
 
-      photoViewer.addEventListener('touchstart', function (e) {
+      galleryPage.addEventListener('touchstart', function (e) {
         if (e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
 
-      photoViewer.addEventListener('touchend', function (e) {
-        if (!e.changedTouches.length) return;
+      galleryPage.addEventListener('touchend', function (e) {
+        if (viewMode !== 'single' || !e.changedTouches.length) return;
         var dx = e.changedTouches[0].clientX - touchStartX;
         var dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-          showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+          showPhoto(photoIndex + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
         }
       }, { passive: true });
 
@@ -157,8 +177,8 @@
           return;
         }
         if (viewMode !== 'single') return;
-        if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1);
-        if (e.key === 'ArrowRight') showPhoto(photoIndex + 1);
+        if (e.key === 'ArrowLeft') showPhoto(photoIndex - 1, 'prev');
+        if (e.key === 'ArrowRight') showPhoto(photoIndex + 1, 'next');
       });
 
       window.PDA_GALLERY = { reset: reset };
