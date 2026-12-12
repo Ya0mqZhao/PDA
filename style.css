@@ -258,16 +258,6 @@
       white-space: nowrap;
     }
 
-    .subtle-charm {
-      margin-top: 0.8rem;
-      font-size: 1.1rem;
-      color: #d48d8d;
-      letter-spacing: 1px;
-      font-weight: 400;
-      opacity: 0.7;
-      font-style: italic;
-    }
-
     .love-gallery-btn {
       margin-top: 2rem;
       position: relative;
@@ -388,6 +378,7 @@
     }
 
     .photo-card {
+      cursor: pointer;
       background: white;
       border-radius: 24px;
       overflow: hidden;
@@ -415,32 +406,6 @@
       width: 100%;
       height: auto;
       display: block;
-    }
-
-    .photo-caption {
-      padding: 1rem;
-      text-align: center;
-      color: #b27777;
-      font-weight: 500;
-      background: white;
-    }
-
-    .add-photos-note {
-      text-align: center;
-      margin-top: 3rem;
-      padding: 2rem;
-      background: #fff5f5;
-      border-radius: 32px;
-      color: #c99191;
-      font-style: italic;
-      border: 1px dashed #f2afaf;
-    }
-
-    .add-photos-note code {
-      background: #ffe0e0;
-      padding: 0.2rem 0.5rem;
-      border-radius: 8px;
-      font-family: monospace;
     }
 
     /* NEW WEBSITES PAGE STYLES */
@@ -567,6 +532,95 @@
       .main-website-link {
         font-size: 1rem;
         padding: 0.8rem 1.5rem;
+      }
+    }
+
+    .gallery-actions {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .view-toggle {
+      background: #ffe3e3;
+      border: 1px solid #f5cfcf;
+      padding: 0.5rem 1.1rem;
+      border-radius: 40px;
+      color: #b46b6b;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .view-toggle:hover {
+      background: #ffd6d6;
+    }
+
+    .photo-viewer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      min-height: 60vh;
+      touch-action: pan-y;
+    }
+
+    .viewer-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .viewer-img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(199, 92, 92, 0.12);
+      background: #fff0f0;
+      display: block;
+    }
+
+    .viewer-nav {
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: #f2afaf;
+      color: white;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .viewer-nav:hover {
+      background: #e59595;
+    }
+
+    .viewer-count {
+      text-align: center;
+      color: #c99191;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .viewer-hint {
+      text-align: center;
+      color: #d9a5a5;
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .viewer-nav {
+        display: none;
+      }
+      .viewer-img {
+        max-height: 58vh;
       }
     }
 
