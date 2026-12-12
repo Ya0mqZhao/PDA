@@ -111,21 +111,9 @@
       border-radius: 48px;
     }
 
-    .wrong-content h1 {
-      font-size: 3rem;
-      color: #d47a7a;
-      margin-bottom: 1rem;
-    }
-
     .wrong-content p {
       font-size: 1.3rem;
       color: #a06767;
-    }
-
-    .wrong-content small {
-      display: block;
-      margin-top: 2rem;
-      color: #c99191;
     }
 
     .button-group {
@@ -332,6 +320,7 @@
       z-index: 2000;
       overflow-y: auto;
       padding: 2rem;
+      touch-action: pan-y;
     }
 
     .gallery-container {
@@ -441,14 +430,6 @@
       border-bottom: 2px solid #ffe0e0;
     }
 
-    .websites-header h1 {
-      font-size: 2rem;
-      background: linear-gradient(135deg, #e48989, #c75c6b);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
     .close-websites {
       background: #f2afaf;
       border: none;
@@ -487,12 +468,6 @@
     .website-link-card:hover {
       border-color: #e59595;
       background: #fff5f5;
-    }
-
-    .website-link-card p {
-      color: #b27777;
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
     }
 
     .main-website-link {
@@ -581,6 +556,36 @@
       box-shadow: 0 12px 28px rgba(199, 92, 92, 0.12);
       background: #fff0f0;
       display: block;
+    }
+
+    @keyframes slideFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(48px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-48px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .viewer-img.slide-next {
+      animation: slideFromRight 0.28s ease;
+    }
+
+    .viewer-img.slide-prev {
+      animation: slideFromLeft 0.28s ease;
     }
 
     .viewer-nav {
